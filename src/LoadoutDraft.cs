@@ -204,9 +204,9 @@ namespace FieldCommand
 
         public Loadout Build()
         {
-            var l = new Loadout();
-            for (int i = 0; i < Sets.Length; i++) l.weapons.Add(Current(i));
-            return l;
+            var mounts = new List<Loadout.Mount>(Sets.Length);
+            for (int i = 0; i < Sets.Length; i++) mounts.Add(Loadout.Mount.FromWeaponMountSafe(Current(i)));
+            return new Loadout(mounts);
         }
     }
 }

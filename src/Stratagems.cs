@@ -476,14 +476,13 @@ namespace FieldCommand
             var spawner = NetworkSceneSingleton<Spawner>.i;
             if (spawner == null || def?.unitPrefab == null) return;
             var rot = Quaternion.LookRotation(velocity.sqrMagnitude > 0.01f ? velocity.normalized : Vector3.down);
-            GlobalPosition gpos = local.ToGlobalPosition();
             GameObject go = UnityEngine.Object.Instantiate(def.unitPrefab, local, rot);
             var rb = go.GetComponent<Rigidbody>();
             if (rb != null)
             {
                 rb.position = local;
                 rb.rotation = rot;
-                rb.velocity = velocity;
+                rb.linearVelocity = velocity;
             }
             var m = go.GetComponent<Missile>();
             if (m == null)
@@ -492,10 +491,8 @@ namespace FieldCommand
                 return;
             }
             m.NetworkUniqueName = "FCstrike" + (++counter);
-            m.NetworkstartPosition = gpos;
-            m.NetworkstartRotation = rot;
+            // 0.35 uses the spawned transform for a projectile with no owner.
             m.NetworkstartingVelocity = velocity;
-            m.NetworkunitName = m.definition.unitName;
             m.NetworkownerID = PersistentID.None;
             m.NetworkHQ = hq;
             if (target != null)
@@ -516,7 +513,7 @@ namespace FieldCommand
                 Plugin.Log.LogWarning($"[Stratagems] munition was moved to {rb.position}, putting it back to {local}");
                 rb.position = local;
                 m.transform.position = local;
-                rb.velocity = velocity;
+                rb.linearVelocity = velocity;
             }
         }
 
@@ -589,7 +586,7 @@ namespace FieldCommand
                             // dive onto the point where the target will be when the missile arrives
                             aim = target.transform.position;
                             float fall = Mathf.Max(DropY(aim) - aim.y, 50f) / Mathf.Max(speed, 50f);
-                            if (target.rb != null) aim += new Vector3(target.rb.velocity.x, 0f, target.rb.velocity.z) * fall;
+                            if (target.rb != null) aim += new Vector3(target.rb.linearVelocity.x, 0f, target.rb.linearVelocity.z) * fall;
                         }
                         else
                         {
@@ -728,7 +725,7 @@ namespace FieldCommand
             {
                 rb.position = groundG.ToLocalPosition();
                 rb.isKinematic = wasKinematic;
-                rb.velocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
             }
         }
     }

@@ -587,7 +587,7 @@ namespace FieldCommand
             {
                 name = baseName + (++spawnCounter);
             }
-            while (UnitRegistry.customIDLookup.ContainsKey(name));
+            while (UnitRegistry.TryGetUnit(name, out _, true));
 
             bool hold = !PendingForFaction && Plugin.SpawnHoldingPosition.Value;
             if (hold && Plugin.SupplyTrucksAutonomous.Value && Resupply.IsSupplyTruck(entry.Definition.unitPrefab))
@@ -636,16 +636,16 @@ namespace FieldCommand
             if (unit != null)
             {
                 if (charge) Spend(TotalPrice(entry));
-                try
-                {
-                    UnitRegistry.RegisterCustomID(name, unit);
-                }
-                catch
-                {
-                }
+                RegisterSpawnedUnit(name, unit);
                 Plugin.Log.LogInfo($"Bought {entry.Name} for {Money(TotalPrice(entry))} at {placement.Position}");
             }
             return unit;
+        }
+
+        internal static void RegisterSpawnedUnit(string name, Unit unit)
+        {
+            if (!UnitRegistry.TryGetUnit(name, out _, true))
+                UnitRegistry.RegisterUniqueName(name, unit);
         }
 
         private static Unit SpawnPlayable(Spawner spawner, CatalogEntry entry, Placement placement, FactionHQ hq, string name)

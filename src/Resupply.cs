@@ -105,8 +105,8 @@ namespace FieldCommand
                 var r = rmc.Rearmers[i];
                 try
                 {
-                    if (r == null || r.Unit == null || r.Unit == unit || r.Unit.disabled || r.Capacity <= 0f) continue;
-                    if (r.Unit.NetworkHQ != null && r.Unit.NetworkHQ != hq) continue;
+                    if (r == null || r.attachedUnit == null || r.attachedUnit == unit || r.attachedUnit.disabled || r.Capacity <= 0f) continue;
+                    if (r.attachedUnit.NetworkHQ != null && r.attachedUnit.NetworkHQ != hq) continue;
                     float d = FastMath.Distance(at, PositionOf(r));
                     if (d <= bestDist)
                     {
@@ -147,7 +147,7 @@ namespace FieldCommand
             if (done)
             {
                 served++;
-                Plugin.Log.LogInfo($"[Resupply] {unit.unitName} rearmed from {best.Unit.unitName} ({bestDist:0} m)");
+                Plugin.Log.LogInfo($"[Resupply] {unit.unitName} rearmed from {best.attachedUnit.unitName} ({bestDist:0} m)");
             }
         }
 
@@ -160,7 +160,7 @@ namespace FieldCommand
             catch
             {
                 // some containers have no access point set — use the object itself
-                return r.Unit != null ? r.Unit.GlobalPosition() : r.transform.GlobalPosition();
+                return r.attachedUnit != null ? r.attachedUnit.GlobalPosition() : r.transform.GlobalPosition();
             }
         }
 
@@ -210,7 +210,7 @@ namespace FieldCommand
                 {
                 }
             }
-            rearmer.Unit.RpcUpdateRearmerCapacity(capacity);
+            rearmer.attachedUnit.RpcUpdateRearmerCapacity(capacity);
             return true;
         }
 

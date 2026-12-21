@@ -79,9 +79,7 @@ namespace FieldCommand
             catch
             {
             }
-            var l = new Loadout();
-            if (a.loadout?.weapons != null) l.weapons.AddRange(a.loadout.weapons);
-            s.Loadout = l;
+            s.Loadout = a.loadout?.Clone() ?? new Loadout();
             float f = 1f;
             try
             {
@@ -101,7 +99,7 @@ namespace FieldCommand
             {
                 n = def.unitPrefab.name + "_FCc" + (++counter);
             }
-            while (UnitRegistry.customIDLookup.ContainsKey(n));
+            while (UnitRegistry.TryGetUnit(n, out _, true));
             return n;
         }
 
@@ -114,13 +112,7 @@ namespace FieldCommand
             var a = spawner.SpawnAircraft(player, s.Def.unitPrefab, s.Loadout, s.Fuel, s.Livery, s.Pos + lift, s.Rot, Vector3.zero, null, s.Hq, name, 1f, 0.5f);
             if (a != null)
             {
-                try
-                {
-                    UnitRegistry.RegisterCustomID(name, a);
-                }
-                catch
-                {
-                }
+                GameApi.RegisterSpawnedUnit(name, a);
                 Purchased?.Add(a);
             }
             return a;

@@ -125,7 +125,8 @@ namespace FieldCommand
         }
     }
 
-    [HarmonyPatch(typeof(Unit), nameof(Unit.ReportKilled))]
+    // The no-argument overload delegates here in 0.35. Patching both pays twice.
+    [HarmonyPatch(typeof(Unit), nameof(Unit.ReportKilled), new[] { typeof(KillCause) })]
     internal static class Unit_ReportKilled_Patch
     {
         private static void Postfix(Unit __instance)

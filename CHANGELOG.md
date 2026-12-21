@@ -1,4 +1,9 @@
 # Changelog
+## 0.24.0
+- Updated unit registration, resupply, target assessment and projectile spawning for Nuclear Option 0.35.3.
+- Vehicle module selection now uses the new mount format. Getting out and back in keeps the full loadout, including cargo.
+- Kill rewards now hook the shared kill report method once, covering both ways the game reports a kill.
+
 ## 0.23.1
 - Projectiles in command mode are now shown with the **game's own icons** instead of custom dots: missiles, rockets and guided shells in flight — yours, allied and tracked enemy ones (red) — in the 3D view. On the big map the game shows them itself. Plain ballistic shells have no icon in the game and are not drawn.
 ## 0.23.0

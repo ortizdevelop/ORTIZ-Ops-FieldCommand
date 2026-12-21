@@ -535,7 +535,7 @@ namespace FieldCommand
                 var m = seekerMissileRef(__instance);
                 if (m == null || !Missiles.TryGetValue(m, out var p) || m.disabled) return;
                 Vector3 to = p - m.GlobalPosition();
-                Vector3 vel = m.rb != null ? m.rb.velocity : Vector3.zero;
+                Vector3 vel = m.rb != null ? m.rb.linearVelocity : Vector3.zero;
                 float fall = Kinematics.FallTime(-to.y, vel.y);
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 float along = Vector3.Dot(flat.normalized, new Vector3(vel.x, 0f, vel.z));

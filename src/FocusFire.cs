@@ -90,7 +90,7 @@ namespace FieldCommand
                 float score;
                 try
                 {
-                    score = CombatAI.AnalyzeTarget(ws, attacker, tracking, armorOptimism, dist, 1f).opportunity;
+                    score = CombatAI.AnalyzeTarget(ws, attacker, tracking, out _, armorOptimism, dist, 1f).opportunity;
                 }
                 catch
                 {
@@ -366,7 +366,7 @@ namespace FieldCommand
                 if (tr.Field("planningSalvo").GetValue<bool>()) return false;
 
                 fcTargetType = fcTargetType ?? AccessTools.Inner(typeof(FireControl), "FireControlTarget");
-                var ot = CombatAI.AnalyzeTarget(ws, attached, tracking, 0f, d, 1f);
+                var ot = CombatAI.AnalyzeTarget(ws, attached, tracking, out _, 0f, d, 1f);
                 var target = Activator.CreateInstance(fcTargetType, ot, tracking, ws);
                 var salvo = tr.Field("salvoTargets").GetValue() as IList;
                 salvo.Clear();
